@@ -15,6 +15,7 @@ Claude finds the first two from the tests. It reads the third through the GitHub
 ## What's already in the repo
 
 ```
+CLAUDE.md                       # commands, business rules (round half up, inclusive tiers), test-first + PR workflow
 .mcp.json                       # GitHub MCP server, project scope, token from ${GITHUB_PAT}
 .claude/settings.json           # allows pytest, denies force-push / push to main,
                                 #   registers the PostToolUse hook
@@ -62,6 +63,8 @@ On first launch Claude asks you to **approve the project MCP server** from `.mcp
 > Run the test suite and explain the root cause of each failure. Don't fix anything yet.
 
 **Point to make:** pytest runs without a prompt because `settings.json` allow-lists it. Anything else would ask. Claude should trace failures to `round()` float behaviour and to `>` versus `>=`.
+
+It knows the *right* behaviour because `CLAUDE.md` states the business rules (round half up, inclusive tiers). Without that file, it would have to guess whether the code or the test is wrong. This is the slide 5 point: specific context means fewer wrong guesses and fewer tokens.
 
 ## 2. Plan the fix (plan mode)
 
