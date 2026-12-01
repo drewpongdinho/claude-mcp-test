@@ -1,3 +1,5 @@
+from .money import round_money, to_decimal
+
 VAT_RATE = 0.20
 
 
@@ -6,4 +8,4 @@ def vat_for(net):
 
     HMRC rule: round half up (e.g. 2.025 -> 2.03).
     """
-    return round(net * VAT_RATE, 2)
+    return round_money(to_decimal(net) * to_decimal(VAT_RATE))

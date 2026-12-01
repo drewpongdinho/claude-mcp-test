@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from .discounts import discount_rate
+from .money import round_money, to_decimal
 from .vat import vat_for
 
 
@@ -24,15 +25,17 @@ class Invoice:
         self.lines.append(Line(description, qty, unit_price))
 
     def subtotal(self):
-        return round(sum(line.amount for line in self.lines), 2)
+        return round_money(
+            sum(to_decimal(line.qty) * to_decimal(line.unit_price) for line in self.lines)
+        )
 
     def discount(self):
         sub = self.subtotal()
-        return round(sub * discount_rate(sub), 2)
+        return round_money(to_decimal(sub) * to_decimal(discount_rate(sub)))
 
     def net(self):
-        return round(self.subtotal() - self.discount(), 2)
+        return round_money(to_decimal(self.subtotal()) - to_decimal(self.discount()))
 
     def total(self):
         net = self.net()
-        return round(net + vat_for(net), 2)
+        return round_money(to_decimal(net) + to_decimal(vat_for(net)))
