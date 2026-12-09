@@ -1,3 +1,5 @@
+from decimal import ROUND_HALF_UP, Decimal
+
 VAT_RATE = 0.20
 
 
@@ -6,4 +8,5 @@ def vat_for(net):
 
     HMRC rule: round half up (e.g. 2.025 -> 2.03).
     """
-    return round(net * VAT_RATE, 2)
+    vat = Decimal(str(net)) * Decimal(str(VAT_RATE))
+    return float(vat.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
